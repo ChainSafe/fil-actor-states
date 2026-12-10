@@ -34,4 +34,5 @@ pub enum ActorVersion {
     V17,
     V18,
     V19,
+    V20,
 }
