@@ -23,6 +23,4 @@ pub enum Method {
     SwapSigner = 7,
     ChangeNumApprovalsThreshold = 8,
     LockBalance = 9,
-    // Method numbers derived from FRC-0042 standards
-    UniversalReceiverHook = frc42_dispatch::method_hash!("Receive"),
 }

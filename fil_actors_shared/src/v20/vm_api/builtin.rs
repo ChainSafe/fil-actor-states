@@ -3,11 +3,7 @@
 
 use num_derive::FromPrimitive;
 
-/// Identifies the builtin actor types for usage with the
-/// actor::resolve_builtin_actor_type syscall.
-/// Note that there is a mirror of this enum in the FVM SDK src/actors/builtins.rs.
-/// These must be kept in sync for the syscall to work correctly, without either side
-/// importing the other.
+/// Builtin actor type IDs are the one-based positions of actors in the bundle manifest.
 #[derive(PartialEq, Eq, Clone, Copy, PartialOrd, Ord, FromPrimitive, Debug)]
 #[repr(i32)]
 pub enum Type {
@@ -21,12 +17,10 @@ pub enum Type {
     PaymentChannel = 8,
     Multisig = 9,
     Reward = 10,
-    VerifiedRegistry = 11,
-    DataCap = 12,
-    Placeholder = 13,
-    EVM = 14,
-    EAM = 15,
-    EthAccount = 16,
+    Placeholder = 11,
+    EVM = 12,
+    EAM = 13,
+    EthAccount = 14,
 }
 
 impl Type {
@@ -42,12 +36,25 @@ impl Type {
             Type::PaymentChannel => "paymentchannel",
             Type::Multisig => "multisig",
             Type::Reward => "reward",
-            Type::VerifiedRegistry => "verifiedregistry",
-            Type::DataCap => "datacap",
             Type::Placeholder => "placeholder",
             Type::EVM => "evm",
             Type::EAM => "eam",
             Type::EthAccount => "ethaccount",
         }
+    }
+
+    /// Whether this code is only ever instantiated as a singleton system actor. The burnt funds
+    /// singleton (f099) is a plain account, so it is identified by address, not by type.
+    pub fn is_singleton(&self) -> bool {
+        matches!(
+            self,
+            Type::System
+                | Type::Init
+                | Type::Reward
+                | Type::Cron
+                | Type::Power
+                | Type::Market
+                | Type::EAM
+        )
     }
 }

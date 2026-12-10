@@ -22,6 +22,7 @@ use multihash_codetable::Code;
 use num_traits::Zero;
 use serde::{Deserialize, Serialize};
 
+pub use fil_actors_shared::v20::builtin::reward::DENOM;
 use fil_actors_shared::v20::builtin::reward::smooth::{
     AlphaBetaFilter, DEFAULT_ALPHA, DEFAULT_BETA, FilterEstimate,
 };
@@ -222,8 +223,6 @@ pub type StreamId = u64;
 // These bound the work an award or a mutation can do, and raising any of them takes a FIP and a
 // network upgrade that reshapes the affected structures for the new scale (FIP-0118 2.4.9).
 
-/// The fixed point scale for weights and shares (FIP-0118 2.4.1(4)).
-pub const DENOM: u64 = 1_000_000_000_000_000_000;
 /// Streams the schedule can carry, counting the implicit consensus stream.
 pub const MAX_STREAMS: usize = 8;
 /// Recipients in one share map, and wallets in one `Claim` batch.
