@@ -814,7 +814,7 @@ impl<'db, BS: Blockstore> ExpirationQueue<'db, BS> {
             sectors_by_number.insert(sector.sector_number, sector);
         }
 
-        for (&expiration, _) in declared_expirations.iter() {
+        for &expiration in declared_expirations.keys() {
             let es = self.may_get(expiration)?;
 
             let group = group_expiration_set(

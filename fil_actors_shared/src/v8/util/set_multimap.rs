@@ -117,7 +117,7 @@ where
 
         set.for_each(|k| {
             let v = parse_uint_key(k)
-                .map_err(|e| anyhow::anyhow!("Could not parse key: {:?}, ({})", &k.0, e))?;
+                .map_err(|e| anyhow::anyhow!("Could not parse key: {:?}, ({})", k.0, e))?;
 
             // Run function on all parsed keys
             Ok(f(v)?)
