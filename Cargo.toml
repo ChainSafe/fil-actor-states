@@ -21,7 +21,7 @@ members = [
 resolver = "3"
 
 [workspace.package]
-version = "27.2.0"
+version = "28.0.0"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/ChainSafe/fil-actor-states"
 authors = [
@@ -40,9 +40,9 @@ ignored = ["num-traits", "serde"]
 anyhow = "1"
 bitflags = "2"
 cid = { version = "0.11", default-features = false, features = ["std"] }
-fil_actor_evm_state = { version = "27.2.0", path = "./actors/evm" }
-fil_actor_verifreg_state = { version = "27.2.0", path = "./actors/verifreg" }
-fil_actors_shared = { version = "27.2.0", path = "./fil_actors_shared" }
+fil_actor_evm_state = { version = "28.0.0", path = "./actors/evm" }
+fil_actor_verifreg_state = { version = "28.0.0", path = "./actors/verifreg" }
+fil_actors_shared = { version = "28.0.0", path = "./fil_actors_shared" }
 frc42_dispatch = "11"
 frc46_token = "15"
 fvm_ipld_amt = "0.7"
