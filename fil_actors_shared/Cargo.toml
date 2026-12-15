@@ -50,7 +50,7 @@ quickcheck_macros.workspace = true
 
 [build-dependencies]
 regex = { workspace = true }
-walkdir = "2.5.0"
+walkdir = "3.1.0"
 
 [package.metadata.cargo-shear]
 # Declared only to enable its `serde` feature for `StoragePower` (de)serialization.
